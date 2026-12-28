@@ -1,0 +1,206 @@
+/* Auterva — сайт издателя. Токены — auterva-hq/design/tokens.md (тема по умолчанию, как Dostato). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111111);
+  --fg: light-dark(#1f2328, #eeeeee);
+  --dim: light-dark(#5f6873, #888888);
+  --chip-bg: light-dark(#e8ebef, #262b34);
+  /* карточка — значения --input-bg: на --chip-bg ссылка не держит 4,5:1 в светлой теме */
+  --card-bg: light-dark(#f0f2f5, #1c1f24);
+  --hover-bg: light-dark(#eceff3, #1f232a);
+  --link: light-dark(#0969da, #79b8ff);
+  --content-width: 920px;
+  --content-gutter: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.4 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: var(--content-gutter);
+  top: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  z-index: 1;
+}
+
+.wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--content-gutter);
+}
+
+header.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+}
+
+.brand {
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+nav.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+nav.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--dim);
+  text-decoration: none;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+nav.links a:hover {
+  background: var(--hover-bg);
+  color: var(--fg);
+}
+
+nav.links a[aria-current="page"] {
+  color: var(--fg);
+}
+
+nav.links a.lang {
+  background: var(--chip-bg);
+  color: var(--fg);
+  min-height: 36px;
+  margin: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main {
+  padding-bottom: 48px;
+}
+
+h1 {
+  font-size: clamp(24px, 7vw, 30px);
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+h2 {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 48px 0 12px;
+}
+
+h3 {
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--dim);
+  margin-bottom: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card p {
+  margin-bottom: 8px;
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.list {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+
+.list li {
+  margin-bottom: 8px;
+}
+
+.dim {
+  color: var(--dim);
+}
+
+footer {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+footer .wrap {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

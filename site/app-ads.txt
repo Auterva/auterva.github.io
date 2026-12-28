@@ -1,0 +1,2 @@
+# app-ads.txt for apps published by Auterva (https://iabtechlab.com/ads-txt/).
+# No authorized ad sellers yet.
