@@ -16,16 +16,30 @@
   </url>
   <url>
     <loc>https://auterva.com/privacy/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://auterva.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://auterva.com/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auterva.com/privacy/"/>
   </url>
   <url>
     <loc>https://auterva.com/ru/privacy/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://auterva.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://auterva.com/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://auterva.com/privacy/"/>
+  </url>
+  <url>
+    <loc>https://auterva.com/privacy/crayon-lasers/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auterva.com/privacy/crayon-lasers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://auterva.com/ru/privacy/crayon-lasers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auterva.com/privacy/crayon-lasers/"/>
+  </url>
+  <url>
+    <loc>https://auterva.com/ru/privacy/crayon-lasers/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://auterva.com/privacy/crayon-lasers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://auterva.com/ru/privacy/crayon-lasers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://auterva.com/privacy/crayon-lasers/"/>
   </url>
 </urlset>

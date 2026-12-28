@@ -19,6 +19,8 @@ REQUIRED = [
     "ru/index.html",
     "privacy/index.html",
     "ru/privacy/index.html",
+    "privacy/crayon-lasers/index.html",
+    "ru/privacy/crayon-lasers/index.html",
     "404.html",
     "styles.css",
     "app-ads.txt",
@@ -27,7 +29,7 @@ REQUIRED = [
     ".nojekyll",
 ]
 # Пары страниц на разных языках: путь en → путь ru.
-PAIRS = {"/": "/ru/", "/privacy/": "/ru/privacy/"}
+PAIRS = {"/": "/ru/", "/privacy/": "/ru/privacy/", "/privacy/crayon-lasers/": "/ru/privacy/crayon-lasers/"}
 # Пары «текст — фон», которые должны держать WCAG AA (4,5:1) в обеих темах.
 CONTRAST = [("--fg", "--bg"), ("--dim", "--bg"), ("--link", "--bg"), ("--fg", "--card-bg"),
             ("--dim", "--card-bg"), ("--link", "--card-bg"), ("--fg", "--chip-bg"), ("--fg", "--hover-bg")]
