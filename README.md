@@ -5,11 +5,10 @@
 
 ## Где живёт
 
-- Репозиторий: `Auterva/auterva.github.io` (публичный — GitHub Pages на тарифе Free работает только из публичных),
-  локально `/mnt/d/Source/auterva-site`.
+- Репозиторий: `Auterva/auterva.github.io` (публичный — GitHub Pages на тарифе Free работает только из публичных).
 - Хостинг: GitHub Pages, источник — GitHub Actions (`.github/workflows/pages.yml`).
-- Технический адрес: https://auterva.github.io/ . Домен `auterva.com` — после приёмки текстов директором
-  (см. «Домен»).
+- Адрес: https://auterva.com/ (технический https://auterva.github.io/ ведёт туда же). Домен включён 28.12.2026
+  после приёмки текстов директором, см. «Домен».
 
 ## Состав
 
@@ -50,15 +49,17 @@ Push в `main` запускает проверку и выкладку; pull req
 
 ## Домен
 
-Порядок включения `auterva.com` (после «да» директора на тексты):
+`auterva.com` включён 28.12.2026 так:
 
 1. GitHub Pages → Custom domain `auterva.com`:
    `gh api -X PUT repos/Auterva/auterva.github.io/pages -f cname=auterva.com`.
-2. DNS в Squarespace (Domains → auterva.com → DNS → Custom records): убрать A-записи Squarespace и CNAME `www`
-   на `ext-sq.squarespace.com`, добавить A `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-   `185.199.111.153` и CNAME `www` → `auterva.github.io`. **MX, SPF, DKIM, DMARC и TXT `_gh-auterva-o` не трогать.**
+2. DNS в Squarespace (Domains → auterva.com → DNS): удалить пресет «Squarespace Defaults» (4 A-записи
+   Squarespace, CNAME `www` на `ext-sq.squarespace.com`, запись HTTPS), в Custom records добавить
+   A `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` и CNAME `www` → `auterva.github.io`.
+   **MX, SPF, DKIM, DMARC и TXT `_gh-auterva-o` не трогать.**
 3. Когда сертификат выдан — `gh api -X PUT repos/Auterva/auterva.github.io/pages -F https_enforced=true`.
 4. Проверка: `curl -sI https://auterva.com/app-ads.txt` → 200; письмо на admin@ и support@ доходит.
 
-Откат: вернуть прежние A-записи и CNAME `www` в Squarespace и снять custom domain
+Откат: в Squarespace удалить 4 A-записи и CNAME `www` из Custom records, вернуть пресет
+(DNS Presets → ADD PRESET → Squarespace Defaults) и снять custom domain
 (`gh api -X PUT repos/Auterva/auterva.github.io/pages -F cname=`).
