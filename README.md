@@ -1,3 +1,5 @@
+<img src=".github/icon.png" width="96" height="96" alt="Auterva">
+
 # auterva.com — сайт издателя Auterva
 
 Статический сайт компании: кто мы, продукты, политики конфиденциальности, контакт, `app-ads.txt` для AdMob.
