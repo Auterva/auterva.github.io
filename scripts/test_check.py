@@ -61,6 +61,15 @@ class CheckTest(unittest.TestCase):
         self.edit("ru/index.html", 'hreflang="ru" href="https://auterva.com/ru/"', 'hreflang="ru" href="https://auterva.com/ru/x/"')
         self.assertFails("hreflang")
 
+    def test_hreflang_missing_language(self):
+        self.edit("kk/privacy/idphoto/index.html",
+                  '<link rel="alternate" hreflang="es" href="https://auterva.com/es/privacy/idphoto/">\n', "")
+        self.assertFails("hreflang")
+
+    def test_lang_does_not_match_url(self):
+        self.edit("es/privacy/idphoto/index.html", '<html lang="es">', '<html lang="en">')
+        self.assertFails("не совпадает с адресом")
+
     def test_sitemap_missing_page(self):
         self.edit("sitemap.xml", "<loc>https://auterva.com/ru/privacy/</loc>", "<loc>https://auterva.com/ru/old/</loc>")
         self.assertFails("sitemap.xml")

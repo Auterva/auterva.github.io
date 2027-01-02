@@ -18,6 +18,7 @@
 |---|---|
 | `site/index.html`, `site/ru/index.html` | главная, en (x-default) и ru |
 | `site/privacy/`, `site/ru/privacy/` | политики приложений списком и политика самого сайта |
+| `site/kk/privacy/idphoto/`, `site/es/privacy/idphoto/` | политика «Фото на документы: в размер» на kk и es (ещё en и ru — рядом с другими) |
 | `site/app-ads.txt` | продавцы рекламы приложений Auterva (IAB); строка AdMob — после аккаунта AdMob (SRC-13) |
 | `site/robots.txt`, `site/sitemap.xml` | для поиска; адреса — `https://auterva.com/…` |
 | `site/404.html` | страница «не найдено», noindex |
@@ -42,8 +43,9 @@ Push в `main` запускает проверку и выкладку; pull req
 1. Карточка продукта — в `site/index.html` и `site/ru/index.html` (одинаково на обоих языках, текст — с витрины
    или сайта продукта, без новых обещаний).
 2. Политика — строкой в `site/privacy/index.html` и `site/ru/privacy/index.html`. Своего сайта у приложения нет —
-   политика страницей `site/privacy/<app>/index.html` (и `ru/privacy/<app>/`), добавить пары в `PAIRS`
-   в `scripts/check.py` и адреса в `sitemap.xml`.
+   политика страницей `site/privacy/<app>/index.html` (и `ru/privacy/<app>/`; другие языки — `kk/`, `es/`, как у
+   `idphoto`), добавить группу языков в `GROUPS` в `scripts/check.py` и адреса в `sitemap.xml`. Язык без главной и
+   без списка политик (kk, es) ведёт в шапке на ближайший: kk — на ru, es — на en.
 3. Реклама AdMob — строка из AdMob (Apps → app-ads.txt) в `site/app-ads.txt`; одна строка на аккаунт, не на
    приложение.
 4. Дату «Обновлено» на странице privacy и `lastmod` в `sitemap.xml` — на день правки.

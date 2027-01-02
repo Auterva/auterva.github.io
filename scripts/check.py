@@ -21,6 +21,10 @@ REQUIRED = [
     "ru/privacy/index.html",
     "privacy/crayon-lasers/index.html",
     "ru/privacy/crayon-lasers/index.html",
+    "privacy/idphoto/index.html",
+    "ru/privacy/idphoto/index.html",
+    "kk/privacy/idphoto/index.html",
+    "es/privacy/idphoto/index.html",
     "404.html",
     "styles.css",
     "app-ads.txt",
@@ -28,8 +32,15 @@ REQUIRED = [
     "sitemap.xml",
     ".nojekyll",
 ]
-# Пары страниц на разных языках: путь en → путь ru.
-PAIRS = {"/": "/ru/", "/privacy/": "/ru/privacy/", "/privacy/crayon-lasers/": "/ru/privacy/crayon-lasers/"}
+# Языки сайта; en — без префикса и x-default, остальные — папкой /<язык>/.
+LANGS = ("en", "ru", "kk", "es")
+# Одна страница на разных языках: путь en → {язык: путь}. Страница без перевода на язык — без него и в hreflang.
+GROUPS = {
+    "/": {"ru": "/ru/"},
+    "/privacy/": {"ru": "/ru/privacy/"},
+    "/privacy/crayon-lasers/": {"ru": "/ru/privacy/crayon-lasers/"},
+    "/privacy/idphoto/": {"ru": "/ru/privacy/idphoto/", "kk": "/kk/privacy/idphoto/", "es": "/es/privacy/idphoto/"},
+}
 # Пары «текст — фон», которые должны держать WCAG AA (4,5:1) в обеих темах.
 CONTRAST = [("--fg", "--bg"), ("--dim", "--bg"), ("--link", "--bg"), ("--fg", "--card-bg"),
             ("--dim", "--card-bg"), ("--link", "--card-bg"), ("--fg", "--chip-bg"), ("--fg", "--hover-bg")]
@@ -112,8 +123,8 @@ def check_html(root: Path) -> set[str]:
         name = f.relative_to(root).as_posix()
         p = Page()
         p.feed(f.read_text(encoding="utf-8"))
-        if p.lang not in ("en", "ru"):
-            err(f"{name}: lang={p.lang!r}, нужен en или ru")
+        if p.lang not in LANGS:
+            err(f"{name}: lang={p.lang!r}, нужен один из {', '.join(LANGS)}")
         if not p.title.strip():
             err(f"{name}: нет <title>")
         if "viewport" not in p.meta:
@@ -148,14 +159,15 @@ def check_html(root: Path) -> set[str]:
             err(f"{name}: нет meta description")
         if p.canonical != BASE + url:
             err(f"{name}: canonical {p.canonical!r}, ожидался {BASE + url}")
-        en = url if url in PAIRS else next((k for k, v in PAIRS.items() if v == url), None)
+        en = url if url in GROUPS else next((k for k, v in GROUPS.items() if url in v.values()), None)
         if en is None:
-            err(f"{name}: страницы нет в парах языков PAIRS")
+            err(f"{name}: страницы нет в языковых группах GROUPS")
             continue
-        want = {"en": BASE + en, "ru": BASE + PAIRS[en], "x-default": BASE + en}
+        want = {"en": BASE + en, **{lang: BASE + u for lang, u in GROUPS[en].items()}, "x-default": BASE + en}
         if p.alternates != want:
             err(f"{name}: hreflang {p.alternates}, ожидались {want}")
-        if (p.lang == "ru") != url.startswith("/ru/"):
+        url_lang = next((lang for lang in LANGS[1:] if url.startswith(f"/{lang}/")), "en")
+        if p.lang != url_lang:
             err(f"{name}: язык {p.lang} не совпадает с адресом {url}")
     return pages
 

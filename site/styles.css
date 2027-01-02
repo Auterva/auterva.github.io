@@ -67,7 +67,8 @@ header.top .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
   min-height: 56px;
 }
 
@@ -83,6 +84,7 @@ header.top .wrap {
 
 nav.links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 4px;
 }
